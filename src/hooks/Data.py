@@ -230,6 +230,7 @@ fate_zones = {
     "The Forbidden Land, Eureka Hydatos": [70],
 }
 
+fish_list = []
 bait_to_fish: dict[str, set[str]] = {}
 
 expansion_regex = re.compile(r"^(.*?) \(([^\)]+)\)$")
@@ -556,9 +557,11 @@ def generate_fish_list() -> list[LocationDict]:
                         requires += f" and |{bait_intuition}|"
         for bait in chain.from_iterable(zones.values()):
              bait_to_fish.setdefault(bait, set()).add(name)
+        fish_list.append(name)
 
         loc: LocationDict = {
             "name": name,
+            "duty_name": name,
             "category": ['Fish', "fishsanity"] + list(zones.keys()) + (["Big Fishing"] if data.get('bigfish') else []) + (["Timed Fish"] if data.get('timed') else []),
             "region": region,
             "requires": requires,
