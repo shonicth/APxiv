@@ -178,7 +178,6 @@ namespace ArchipelagoXIV.Rando
                     zoneNames.Add(z.Key);
                     baitsToZone.Add(z.Key, []);
                     baitsToZone[z.Key].AddRange(zbaits);
-                    baits.AddRange(zbaits);
                     foreach (var y in intuition)
                     {
                         var zintuition = y.Value.Values<string>().ToArray();
@@ -186,14 +185,12 @@ namespace ArchipelagoXIV.Rando
                             intuitionbaits.AddRange(zintuition);
                     }
                 }
-                baits = baits.Distinct().ToList();
                 intuitionbaits = intuitionbaits.Distinct().ToList();
                 var data = new FishData
                 {
                     Level = (int)Math.Floor(fish.Value<int>("lvl") / 5.0) * 5,
                     Id = fish.Value<int>("id"),
                     BaitsToZone = baitsToZone,
-                    Baits = [.. baits],
                     Intuition = [.. intuitionbaits],
                     Regions = zoneNames.Select(z => Regions[z]).ToArray(),
                 };

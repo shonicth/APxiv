@@ -12,7 +12,6 @@ namespace ArchipelagoXIV.Rando.Locations
         public int Level;
         public Dictionary<string, List<string>> BaitsToZone;
         public Region[] Regions;
-        public string[] Baits;
         public string[] Intuition;
     }
 
@@ -47,8 +46,6 @@ namespace ArchipelagoXIV.Rando.Locations
                     return Accessible = false;
                 else
                     this.region = region;
-                if (!Data.Baits.Any(b => apState.Items.Contains(b)))
-                    return Accessible = false;
                 if (!Data.Intuition.All(b => apState.Items.Contains(b)))
                     return Accessible = false;
                 return Accessible = true;
