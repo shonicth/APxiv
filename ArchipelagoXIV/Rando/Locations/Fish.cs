@@ -47,8 +47,6 @@ namespace ArchipelagoXIV.Rando.Locations
                     return Accessible = false;
                 else
                     this.region = region;
-                //if (!Data.BaitsToZone[].Any(b => apState.Items.Contains(b)))
-                //    return Accessible = false;
                 if (!Data.Baits.Any(b => apState.Items.Contains(b)))
                     return Accessible = false;
                 if (!Data.Intuition.All(b => apState.Items.Contains(b)))
@@ -80,7 +78,7 @@ namespace ArchipelagoXIV.Rando.Locations
         {
             get
             {
-                var baitText = Data.Baits[0];
+                var baitText = Data.BaitsToZone[region.Name].FirstOrDefault(b => apState.Items.Contains(b));
                 return $"{baitText} in {region.Name}";
             }
         }
