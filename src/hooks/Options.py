@@ -36,18 +36,6 @@ class XivLocalItems(LocalItems):
     """Forces these items to be in their native world."""
     default = frozenset(["Memory of a Distant World"])
 
-class XivSettings(Group):
-    """host.yaml settings for advanced options."""
-
-    class AllowBigFish(Bool):
-        """Allow Big Fish to be added to the location pool for fishsanity"""
-
-    #class AllowEvergreen(Bool):
-    #    """Allow Evergreen high end content such as Ultimates to be added to the location pool. (Currently unused)"""
-
-    allow_big_fish: Union[AllowBigFish, bool] = False
-    #allow_evergreen: Union[AllowEvergreen, bool] = False
-
 
 class OceanFishing(Toggle):
     """
